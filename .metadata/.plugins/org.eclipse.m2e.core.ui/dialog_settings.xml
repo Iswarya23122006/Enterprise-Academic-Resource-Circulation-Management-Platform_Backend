@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section name="Workbench">
+	<section name="MavenProjectImportWizardPage">
+		<list key="rootDirectory">
+			<item value="F:\SOA\SOA projectt-review2\rental-service\rental-service"/>
+			<item value="F:\SOA\SOA projectt-review2\fine-service\fine-service"/>
+			<item value="F:\SOA\SOA projectt-review2\eureka-server\eureka-server"/>
+			<item value="F:\SOA\SOA projectt-review2\book-service\book-service"/>
+			<item value="F:\SOA\SOA projectt-review2\auth-service\auth-service"/>
+			<item value="F:\SOA\SOA projectt-review2\api-gateway"/>
+		</list>
+		<list key="projectNameTemplate">
+			<item value="[artifactId]"/>
+			<item value="[artifactId]-TRUNK"/>
+			<item value="[artifactId]-[version]"/>
+			<item value="[groupId].[artifactId]"/>
+			<item value="[groupId].[artifactId]-[version]"/>
+			<item value="[name]"/>
+		</list>
+	</section>
+	<section name="org.eclipse.m2e.core.pom.overview">
+	</section>
+	<section name="org.eclipse.m2e.core.pom.dependencies">
+	</section>
+</section>
