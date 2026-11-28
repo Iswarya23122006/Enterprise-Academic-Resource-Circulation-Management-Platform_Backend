@@ -1,0 +1,70 @@
+
+package com.klu.bookservice.controller;
+
+import com.klu.bookservice.model.Book;
+import com.klu.bookservice.repository.BookRepository;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import java.util.Arrays;
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
+
+@ExtendWith(MockitoExtension.class)
+class BookControllerTest {
+
+    @Mock
+    private BookRepository bookRepository;
+
+    @InjectMocks
+    private BookController bookController;
+
+    @Test
+    void testGetAllBooks() {
+
+        Book book1 = new Book();
+        book1.setTitle("Java");
+        book1.setAuthor("James");
+        book1.setAvailable(true);
+
+        Book book2 = new Book();
+        book2.setTitle("Python");
+        book2.setAuthor("Guido");
+        book2.setAvailable(true);
+
+        when(bookRepository.findAll())
+                .thenReturn(Arrays.asList(book1, book2));
+
+        List<Book> result = bookController.getAllBooks();
+
+        assertEquals(2, result.size());
+
+        verify(bookRepository).findAll();
+    }
+
+    @Test
+    void testAddBook() {
+
+        Book book = new Book();
+        book.setTitle("Java");
+        book.setAuthor("James");
+        book.setAvailable(true);
+
+        when(bookRepository.save(book))
+                .thenReturn(book);
+
+        Book result = bookController.addBook(book);
+
+        assertEquals("Java", result.getTitle());
+        assertEquals("James", result.getAuthor());
+
+        verify(bookRepository).save(book);
+    }
+}

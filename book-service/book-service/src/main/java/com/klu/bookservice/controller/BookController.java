@@ -3,7 +3,7 @@ package com.klu.bookservice.controller;
 import com.klu.bookservice.model.Book;
 import com.klu.bookservice.repository.BookRepository;
 import org.springframework.web.bind.annotation.*;
-
+import org.springframework.beans.factory.annotation.Value;
 import java.util.List;
 
 @RestController
@@ -57,5 +57,9 @@ public class BookController {
         bookRepository.deleteById(id);
 
         return "Book deleted successfully";
+    }
+    @GetMapping("/instance")
+    public String getInstance(@Value("${server.port}") String port) {
+        return "Book Service running on port: " + port;
     }
 }

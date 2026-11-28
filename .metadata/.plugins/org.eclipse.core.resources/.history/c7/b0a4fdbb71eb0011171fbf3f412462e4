@@ -1,0 +1,71 @@
+package com.klu.bookservice.controller;
+
+import com.klu.bookservice.model.Book;
+import com.klu.bookservice.repository.BookRepository;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import java.util.List;
+import java.util.UUID;
+import java.util.concurrent.ThreadLocalRandom;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
+
+@ExtendWith(MockitoExtension.class)
+class BookControllerTest {
+
+    @Mock
+    private BookRepository bookRepository;
+
+    @InjectMocks
+    private BookController bookController;
+
+    private Book createBook() {
+        Book book = new Book();
+
+        book.setTitle(UUID.randomUUID().toString());
+        book.setAuthor(UUID.randomUUID().toString());
+        book.setAvailable(
+            ThreadLocalRandom.current().nextBoolean()
+        );
+
+        return book;
+    }
+
+    @Test
+    void testGetAllBooks() {
+
+        Book book1 = createBook();
+        Book book2 = createBook();
+
+        when(bookRepository.findAll())
+                .thenReturn(List.of(book1, book2));
+
+        List<Book> result = bookController.getAllBooks();
+
+        assertEquals(2, result.size());
+
+        verify(bookRepository).findAll();
+    }
+
+    @Test
+    void testAddBook() {
+
+        Book book = createBook();
+
+        when(bookRepository.save(book))
+                .thenReturn(book);
+
+        Book result = bookController.addBook(book);
+
+        assertSame(book, result);
+
+        verify(bookRepository).save(book);
+    }
+}
